@@ -23,7 +23,7 @@ cd Linkedin-Post-Generator
 python -m pip install streamlit pandas python-dotenv langchain-groq langchain-core
 ```
 
-Create a local `.env` file containing your own `GROQ_API_KEY` and keep it out of Git. `llm_helper.py` currently selects `llama-3.1-70b-versatile`; confirm that this model is available to your Groq account or update the configured model before making requests. Groq calls need network access and may incur provider charges.
+Create a local `.env` file containing your own `GROQ_API_KEY` and keep it out of Git. `llm_helper.py` uses `openai/gpt-oss-120b` unless you set `GROQ_MODEL` in `.env`. Groq retires model ids from time to time (see its [deprecations page](https://console.groq.com/docs/deprecations)); if a request fails with a model error, set `GROQ_MODEL` to a current id. Groq calls need network access and may incur provider charges.
 
 From the repository root:
 
